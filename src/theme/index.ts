@@ -1,44 +1,24 @@
-{/* Conserva los colores de la app */}
-export const COLORS = {
-    background: '#201713',
-    surface: '#F2E4D0',
-    surfaceAlt: '#634638',
-    primary: '#C58B59',
-    primaryDark: '#8C5E3C',
-    textPrimary: '#201713',
-    textSecondary: '#634638',
-    textOnDark: '#F2E4D0',
-    border: '#D8C1A5',
-    placeholder: '#A8907B',
-    success: '#628568',
-    error: '#B85C50',
+// ============================================
+// BRUMA CAFÉ — Paleta cálida
+// ============================================
+export const theme = {
+  colors: {
+    background: '#F7F1E8',
+    surface: '#FFFDF9',
+    surfaceHover: '#EFE3D2',
+    border: '#E5D7C5',
+    primary: '#6F432B',
+    primaryLight: '#9B6848',
+    success: '#477A52',
+    danger: '#B64B3C',
+    warning: '#B77932',
+    text: '#34251E',
+    textSecondary: '#786457',
+    textMuted: '#9B897C',
+    brand: '#8A5738',
+    price: '#477A52',
+  },
+  spacing: { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 },
+  radius: { sm: 6, md: 10, lg: 16, full: 9999 },
+  fontSize: { xs: 11, sm: 13, md: 15, lg: 18, xl: 22, xxl: 28 },
 } as const;
-
-
-{/*Unidades de tipografía*/}
-export const TYPOGRAPHY = {
-    fontSizeXS: 11,
-    fontSizeSM: 13,
-    fontSizeMD: 15,
-    fontSizeLG: 17,
-    fontSizeXL: 20,
-    fontSizeXXL: 24,
-    fontWeightRegular: '400' as const,
-    fontWeightMedium: '500' as const,
-    fontWeightSemiBold: '600' as const,
-    fontWeightBold: '700' as const,
-} as const;
-
-
-{/*Unidades de espaciado*/}
-export const SPACING = {
-    xs: 4,
-    sm: 8,
-    md: 16,
-    lg: 24,
-    xl: 32,
-    xxl: 48,
-} as const;
-
-
-{/* el "as const" es para que TypeScript conserve los valores como constantes*/}

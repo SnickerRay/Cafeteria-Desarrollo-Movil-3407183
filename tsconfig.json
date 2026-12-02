@@ -1,13 +1,6 @@
-
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true
-  },
-  "exclude": [
-    "bruma-cafe",
-    "node_modules",
-    "android",
-    "ios"
-  ]
+  }
 }

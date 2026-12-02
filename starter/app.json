@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Bruma Café",
+    "slug": "bruma-cafe-auth08",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "brumacafe08",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.brumacafe.auth08"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0f172a"
+      },
+      "package": "com.brumacafe.auth08"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

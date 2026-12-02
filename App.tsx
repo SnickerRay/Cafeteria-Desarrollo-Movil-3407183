@@ -1,26 +1,23 @@
-
-import { NavigationContainer } from '@react-navigation/native';
-import { StatusBar } from 'expo-status-bar';
+import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-
-import RootNavigator from './src/navigation/RootNavigator';
+import { RootNavigator } from './src/navigation/RootNavigator';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
+      staleTime: 1000 * 60 * 5,
       retry: 1,
-      refetchOnWindowFocus: false,
     },
   },
 });
 
-export default function App() {
+export default function App(): React.JSX.Element {
   return (
-    <QueryClientProvider client={queryClient}>
-      <NavigationContainer>
-        <StatusBar style="light" />
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
         <RootNavigator />
-      </NavigationContainer>
-    </QueryClientProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
   );
 }

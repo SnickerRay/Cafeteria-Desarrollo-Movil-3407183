@@ -1,16 +1,21 @@
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 
-import type { NavigatorScreenParams } from '@react-navigation/native';
-
-export type HomeStackParamList = {
-  HomeList: undefined;
-  HomeDetail: {
-    id: string;
-    name: string;
-  };
+// Stack de autenticación (sin sesión)
+export type AuthStackParamList = {
+  Login: undefined;
+  Register: undefined;
 };
 
-export type RootTabParamList = {
-  Home: NavigatorScreenParams<HomeStackParamList>;
-  Favorites: undefined;
+// Stack de la app (con sesión)
+export type AppStackParamList = {
+  Home: undefined;
+  Profile: undefined;
   Settings: undefined;
 };
+
+// Screen props helpers
+export type LoginScreenProps = NativeStackScreenProps<AuthStackParamList, 'Login'>;
+export type RegisterScreenProps = NativeStackScreenProps<AuthStackParamList, 'Register'>;
+export type HomeScreenProps = BottomTabScreenProps<AppStackParamList, 'Home'>;
+export type ProfileScreenProps = BottomTabScreenProps<AppStackParamList, 'Profile'>;

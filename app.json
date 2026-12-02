@@ -1,29 +1,23 @@
 {
   "expo": {
-    "name": "Bruma cafe",
-    "slug": "bruma-cafe",
+    "name": "Bruma Café",
+    "slug": "bruma-cafe-auth08",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "scheme": "brumacafe08",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.brumacafe.auth08"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#0f172a"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.brumacafe"
+      "package": "com.brumacafe.auth08"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    },
-    "plugins": [
-      "expo-status-bar"
-    ]
+      "bundler": "metro"
+    }
   }
 }
