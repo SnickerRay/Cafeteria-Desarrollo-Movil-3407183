@@ -6,6 +6,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/homeScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import DetailScreen from '../screens/DetailScreen';
+import SettingsScreen from '../screens/SettingsScreen';
 
 import { COLORS } from '../theme';
 import { useSavedStore } from '../Store/savedStore';
@@ -64,20 +65,21 @@ export default function RootNavigator() {
           backgroundColor: COLORS.background,
           borderTopColor: COLORS.surfaceAlt,
         },
-        tabBarActiveTintColor: '#61DAFB',
+        tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.placeholder,
         tabBarLabelStyle: {
           fontWeight: '600',
         },
         tabBarIcon: ({ color, size, focused }) => {
-          const iconName: keyof typeof Ionicons.glyphMap =
-            route.name === 'Home'
-              ? focused
-                ? 'cafe'
-                : 'cafe-outline'
-              : focused
-                ? 'heart'
-                : 'heart-outline';
+          let iconName: keyof typeof Ionicons.glyphMap;
+
+          if (route.name === 'Home') {
+            iconName = focused ? 'cafe' : 'cafe-outline';
+          } else if (route.name === 'Favorites') {
+            iconName = focused ? 'heart' : 'heart-outline';
+          } else {
+            iconName = focused ? 'settings' : 'settings-outline';
+          }
 
           return (
             <Ionicons
@@ -106,6 +108,12 @@ export default function RootNavigator() {
             color: COLORS.textPrimary,
           },
         }}
+      />
+
+      <Tab.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{ title: 'Ajustes' }}
       />
     </Tab.Navigator>
   );
