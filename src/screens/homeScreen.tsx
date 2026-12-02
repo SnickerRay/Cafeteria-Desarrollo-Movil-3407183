@@ -2,10 +2,12 @@
 import { useCallback, useMemo, useState } from 'react';
 
 import {
+  ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  RefreshControl,
   StyleSheet,
   Text,
   TextInput,
@@ -13,7 +15,6 @@ import {
 } from 'react-native';
 
 import ItemCard from '../components/itemCard';
-import { productos } from '../data/mockData';
 import { COLORS, SPACING, TYPOGRAPHY } from '../theme';
 import type { Producto } from '../types';
 
@@ -22,6 +23,8 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '../navigation/types';
 
 import { useSavedStore } from '../Store/savedStore';
+import { usePreferences } from '../hooks/usePreferences';
+import { useItems } from '../hooks/useItems';
 
 export default function HomeScreen() {
   const navigation =
@@ -33,21 +36,35 @@ export default function HomeScreen() {
   const addItem = useSavedStore((state) => state.addItem);
   const removeItem = useSavedStore((state) => state.removeItem);
 
+  const { sortOrder, compactMode } = usePreferences();
+
+  const {
+    data: productos = [],
+    isLoading,
+    isError,
+    isRefetching,
+    refetch,
+  } = useItems();
+
   const productosFiltrados = useMemo(() => {
     const termino = busqueda.trim().toLocaleLowerCase();
 
-    if (!termino) {
-      return productos;
-    }
-
-    return productos.filter((producto) => {
+    const filtered = productos.filter((producto) => {
       return (
         producto.nombre.toLocaleLowerCase().includes(termino) ||
         producto.descripcion.toLocaleLowerCase().includes(termino) ||
         producto.categoria.toLocaleLowerCase().includes(termino)
       );
     });
-  }, [busqueda]);
+
+    return filtered.sort((a, b) => {
+      const comparison = a.nombre.localeCompare(b.nombre);
+
+      return sortOrder === 'asc'
+        ? comparison
+        : -comparison;
+    });
+  }, [productos, busqueda, sortOrder]);
 
   const renderItem = useCallback(
     ({ item }: { item: Producto }) => {
@@ -57,6 +74,7 @@ export default function HomeScreen() {
         <View style={styles.productContainer}>
           <ItemCard
             producto={item}
+            compactMode={compactMode}
             onPress={(producto) =>
               navigation.navigate('HomeDetail', {
                 id: producto.id.toString(),
@@ -84,20 +102,62 @@ export default function HomeScreen() {
         </View>
       );
     },
-    [navigation, savedIds, addItem, removeItem],
+    [
+      navigation,
+      savedIds,
+      addItem,
+      removeItem,
+      compactMode,
+    ],
   );
 
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
       <Text style={styles.emptyEmoji}>☕</Text>
+
       <Text style={styles.emptyTitle}>
         No encontramos esa bebida
       </Text>
+
       <Text style={styles.emptyText}>
         Prueba con otro nombre o categoría y descubre algo nuevo.
       </Text>
     </View>
   );
+
+  if (isLoading) {
+    return (
+      <View style={styles.centerContainer}>
+        <ActivityIndicator
+          size="large"
+          color={COLORS.primary}
+        />
+
+        <Text style={styles.loadingText}>
+          Cargando nuestro menú...
+        </Text>
+      </View>
+    );
+  }
+
+  if (isError) {
+    return (
+      <View style={styles.centerContainer}>
+        <Text style={styles.emptyTitle}>
+          No pudimos cargar el menú.
+        </Text>
+
+        <Pressable
+          style={styles.saveButton}
+          onPress={() => refetch()}
+        >
+          <Text style={styles.saveButtonText}>
+            Intentar nuevamente
+          </Text>
+        </Pressable>
+      </View>
+    );
+  }
 
   return (
     <KeyboardAvoidingView
@@ -108,7 +168,19 @@ export default function HomeScreen() {
         data={productosFiltrados}
         renderItem={renderItem}
         keyExtractor={(item) => item.id.toString()}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={() => (
+          <View style={styles.separator} />
+        )}
+        refreshControl={
+            <RefreshControl
+              refreshing={Boolean(isRefetching)}
+              onRefresh={() => {
+                void refetch();
+              }}
+              colors={[COLORS.primary]}
+              tintColor={COLORS.primary}
+            />
+}
         ListHeaderComponent={
           <View style={styles.header}>
             <Text style={styles.brand}>BRUMA CAFÉ</Text>
@@ -253,5 +325,16 @@ const styles = StyleSheet.create({
     fontSize: TYPOGRAPHY.fontSizeMD,
     textAlign: 'center',
     lineHeight: 22,
+  },
+  centerContainer: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: SPACING.lg,
+  },
+  loadingText: {
+    color: COLORS.textOnDark,
+    marginTop: SPACING.md,
   },
 });
