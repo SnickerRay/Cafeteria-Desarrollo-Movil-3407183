@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "nombre": "Bebida Tenaz",
+    "descripcion": "Descripcion A",
+    "precio": 92,
+    "tipo": "caliente"
+  },
+  {
+    "id": 2,
+    "nombre": "Bebida Genial",
+    "descripcion": "Descripcion B",
+    "precio": 35,
+    "tipo": "frio"
+  },
+  {
+    "id": 3,
+    "nombre": "Bebida Audaz",
+    "descripcion": "Descripcion B",
+    "precio": 99,
+    "tipo": "postre"
+  },
+  {
+    "id": 4,
+    "nombre": "Bebida Alegre",
+    "descripcion": "Descripcion E",
+    "precio": 54,
+    "tipo": "caliente"
+  },
+  {
+    "id": 5,
+    "nombre": "Bebida Brillante",
+    "descripcion": "Descripcion B",
+    "precio": 49,
+    "tipo": "frio"
+  },
+  {
+    "id": 6,
+    "nombre": "Bebida Veloz",
+    "descripcion": "Descripcion C",
+    "precio": 7,
+    "tipo": "postre"
+  },
+  {
+    "id": 7,
+    "nombre": "Bebida Sutil",
+    "descripcion": "Descripcion D",
+    "precio": 96,
+    "tipo": "caliente"
+  },
+  {
+    "id": 8,
+    "nombre": "Bebida Turbo",
+    "descripcion": "Descripcion B",
+    "precio": 56,
+    "tipo": "frio"
+  },
+  {
+    "id": 9,
+    "nombre": "Bebida Valiente",
+    "descripcion": "Descripcion C",
+    "precio": 97,
+    "tipo": "postre"
+  },
+  {
+    "id": 10,
+    "nombre": "Bebida Gigante",
+    "descripcion": "Descripcion B",
+    "precio": 24,
+    "tipo": "caliente"
+  },
+  {
+    "id": 11,
+    "nombre": "Bebida Leal",
+    "descripcion": "Descripcion D",
+    "precio": 21,
+    "tipo": "frio"
+  },
+  {
+    "id": 12,
+    "nombre": "Bebida Estelar",
+    "descripcion": "Descripcion B",
+    "precio": 31,
+    "tipo": "postre"
+  },
+  {
+    "id": 13,
+    "nombre": "Bebida Feliz",
+    "descripcion": "Descripcion F",
+    "precio": 13,
+    "tipo": "caliente"
+  },
+  {
+    "id": 14,
+    "nombre": "Bebida Elegante",
+    "descripcion": "Descripcion D",
+    "precio": 16,
+    "tipo": "frio"
+  },
+  {
+    "id": 15,
+    "nombre": "Bebida Libre",
+    "descripcion": "Descripcion E",
+    "precio": 10,
+    "tipo": "postre"
+  },
+  {
+    "id": 16,
+    "nombre": "Bebida Noble",
+    "descripcion": "Descripcion E",
+    "precio": 48,
+    "tipo": "caliente"
+  },
+  {
+    "id": 17,
+    "nombre": "Bebida Ágil",
+    "descripcion": "Descripcion F",
+    "precio": 33,
+    "tipo": "frio"
+  },
+  {
+    "id": 18,
+    "nombre": "Bebida Fugaz",
+    "descripcion": "Descripcion E",
+    "precio": 73,
+    "tipo": "postre"
+  },
+  {
+    "id": 19,
+    "nombre": "Bebida Firme",
+    "descripcion": "Descripcion E",
+    "precio": 4,
+    "tipo": "caliente"
+  },
+  {
+    "id": 20,
+    "nombre": "Bebida Brillante",
+    "descripcion": "Descripcion B",
+    "precio": 37,
+    "tipo": "frio"
+  }
+]

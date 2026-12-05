@@ -1,0 +1,2 @@
+{"t":1796444150975,"m":"POST","p":"/auth/login","s":200,"ev":"login","jti":"7aaa4afb"}
+{"t":1796444151082,"m":"GET","p":"/bebidas","s":200,"auth":"bearer","jti":"7aaa4afb"}
