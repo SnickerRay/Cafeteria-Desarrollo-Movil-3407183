@@ -1,0 +1,5 @@
+node_modules/
+partida/node_modules/
+partida/.expo/
+.expo/
+informe-*.md

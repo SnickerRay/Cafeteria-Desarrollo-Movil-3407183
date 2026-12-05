@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "dominio": "Bruma Cafe",
+  "slug": "bruma-cafe",
+  "entidad": {
+    "tipo": "bebida",
+    "Tipo": "Bebida",
+    "coleccion": "bebidas",
+    "Coleccion": "Bebidas",
+    "texto": "descripcion",
+    "numero": "precio",
+    "categoria": "tipo",
+    "opciones": [
+      "caliente",
+      "frio",
+      "postre"
+    ]
+  },
+  "variantes": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "6": 2,
+    "7": 1,
+    "8": 1
+  },
+  "puerto": 4784,
+  "usuario": "capitan",
+  "clave": "rescate-47f9",
+  "secreto": "d972f06f11ea77ac2e282e623603f7830f14a4ea5e99e88e",
+  "inicio": 1796443223913,
+  "misiones": {
+    "1": 1796443257483,
+    "2": 1796443257483,
+    "3": 1796443844795,
+    "4": 1796443257485,
+    "7": 1796443257486
+  },
+  "pistas": {},
+  "jefe": null,
+  "expiraAntesDe": 0
+}
